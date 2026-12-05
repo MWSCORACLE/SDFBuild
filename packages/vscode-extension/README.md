@@ -1,10 +1,11 @@
-<p align="left"><a href="#"><img width="250" src="resources/Netsuite-logo-ocean-150-bg.png"></a></p>
+<p align="center">
+  <img src="resources/readme/suitecloud-developer-assistant-banner.png" alt="Meet SuiteCloud Developer Assistant: AI coding assistance for SuiteCloud development">
+</p>
 
 # SuiteCloud Extension for Visual Studio Code
-
 <a href="https://marketplace.visualstudio.com/items?itemName=Oracle.suitecloud-vscode-extension">
-  <img src="https://img.shields.io/visual-studio-marketplace/i/oracle.suitecloud-vscode-extension.svg" alt="suitecloud-extension"/>
-  <img src="https://img.shields.io/visual-studio-marketplace/v/oracle.suitecloud-vscode-extension.svg" alt="suitecloud-extension"/>
+  <img src="https://vsmarketplacebadges.dev/installs-short/Oracle.suitecloud-vscode-extension.png" alt="suitecloud-extension"/>
+  <img src="https://vsmarketplacebadges.dev/version-short/Oracle.suitecloud-vscode-extension.png" alt="suitecloud-extension"/>
 </a>
 
 SuiteCloud Extension for Visual Studio Code is part of the SuiteCloud Software Development Kit (SuiteCloud SDK), a set of tools to customize your NetSuite accounts. SuiteCloud Extension for Visual Studio Code allows you to customize your SuiteCloud projects for NetSuite. The available SuiteCloud projects include **SuiteApp projects**—self-contained, standalone projects that you can publish in the SuiteApp Marketplace for other users to download and install, and **Account Customization Projects**—intended for customizations on accounts you own, such as your production, development, and sandbox accounts.
@@ -14,7 +15,7 @@ Read more about SuiteCloud SDK and SDF in <a href="https://docs.oracle.com/en/cl
 ## Installation Prerequisites
 The following software is required to work with SuiteCloud Extension for Visual Studio Code:
 - Oracle JDK version 17 or 21
-- VS Code version 1.106.0 or higher
+- VS Code version 1.131.0 or higher
 
 Read the detailed list of prerequisites in <a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_159223197655.html" rel="noopener noreferrer" target=blank>Installation Prerequisites for SuiteCloud Extension for Visual Studio Code</a>.
 
@@ -25,8 +26,8 @@ The following table shows the extension versions currently available in the Mark
 
 | Extension Versions Available in the Marketplace |
 |:-----------------------------------------------:|
-| 3.1.2 |
-| 3.1.1 |
+| 4.1.0 |
+| 4.0.0 |
 
 ## Installing SuiteCloud Extension for Visual Studio Code
 To install SuiteCloud Extension for Visual Studio Code, follow these steps:
@@ -88,7 +89,6 @@ The selected account is set as default for the project.
 </p>
 
 ## SuiteCloud Commands
-
 The following SuiteCloud commands are available through the Command Palette:
 
 | Command | Description |
@@ -112,7 +112,6 @@ The following SuiteCloud commands are available through the Command Palette:
 To read more about what you can do with SuiteCloud Extension for Visual Studio Code, visit <a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_159223173518.html" rel="noopener noreferrer" target=blank>SuiteCloud Extension for Visual Studio Code Usage</a>.
 
 ## SuiteCloud Developer Assistant Using Cline in SuiteCloud Extension for VS Code
-
 You can now configure the SuiteCloud Developer Assistant using Cline in SuiteCloud Extension for Visual Studio Code (VS Code). SuiteCloud Developer Assistant is an AI-powered coding assistant designed for SuiteCloud developers. Integrated with Visual Studio Code through the Cline extension, it uses advanced language models specialized for SuiteCloud and SuiteScript to support NetSuite customization tasks. With SuiteCloud Developer Assistant, you can:
   * Get real-time, context-aware coding assistance within your SuiteCloud projects
   * Generate SuiteScript 2.1 code based on your input
@@ -121,47 +120,46 @@ You can now configure the SuiteCloud Developer Assistant using Cline in SuiteClo
   * Approve all the suggested tasks before they are implemented
 
 To set up SuiteCloud Developer Assistant:
-1.  Open Visual Studio Code with the SuiteCloud Extension installed and click the SuiteCloud Developer Assistant welcome message to go to the extension settings.
+1.  Open Visual Studio Code with the SuiteCloud Extension installed and click the SuiteCloud Developer Assistant welcome message to go to the SuiteCloud Developer Assistant panel.
 
-    This will take you to Settings > Workspace tab > Extensions > SuiteCloud.
+    Return to the SuiteCloud Developer Assistant Panel at any time by clicking the SuiteCloud icon in the Activity Bar.
 
-2.  Next, configure the fields as follows:
-    * **Developer Assistant: Auth ID:** Enter the auth ID you want to use for the SuiteCloud Developer Assistant service.
-    * **Developer Assistant: Local Port:** Autopopulated by default. Change it if you prefer a different port or if the default port is already in use.
-    * **Developer Assistant: Enable:** Check the **Enable** box.
+2.  In SuiteCloud Proxy, configure the fields as follows:
+    * **Auth ID:** Enter the auth ID you want to use for SuiteCloud Proxy.
+    * **Local Port:** Populated automatically. Change it if the default port is in use or you want to use a different port.
+    * If you have not generated an API key, click **Generate**. You don't need to copy the key for Cline; it is applied automatically when you click **Configure** in the Cline extension section below. To manually configure another client, copy the API key within five minutes.
+    * When the API key is generated, click **Start** to start SuiteCloud Proxy.
+    * Read the disclaimer in the popup window and click **Start Proxy**. To stop SuiteCloud Proxy, click **Stop**.
 
-    During the initial setup, when you enable the SuiteCloud Developer Assistant service, a popup window appears displaying an API key. Copy it and follow the instructions provided.
+3. When SuiteCloud Proxy is running, click **See SuiteCloud Proxy logs** to view the logs in the Output section.
+    >**Optional:** Open the API provider configuration details section when you need SuiteCloud Proxy configuration information or want to manually configure another client. The section includes the following details: API provider, API key, base URL, and model ID.
 
-3. In the activity bar, go to the Cline extension. Click the provider/model selector and configure the fields as follows:
-      * **API Provider:** Select **OpenAI Compatible**.
-      * **OpenAI Compatible API Key:** Paste the generated API key.
-      * **Base URL:** Enter the URL provided by SuiteCloud Extension for VS Code during SuiteCloud Developer Assistant configuration. To see it again, refer to the SuiteCloud output panel.
-      * **Model ID:** If this isn't autopopulated, enter **NetSuite**.
-      * In **Model Configuration:**
-        * Clear the **Supports Images** checkbox.
-        * Set the **Context Window Size** to `1000000`.
+4. In the Cline extension section, check if the Cline extension is installed and configured. 
+
+    * If Cline is not installed, click **Go to Marketplace** to open the VS Code marketplace and install it.
+    * If Cline is installed but not configured, click **Configure** to start the configuration process, and then click **Restart extensions**. 
+    * When Cline is installed and configured, click **Open Cline** to start using SuiteCloud Developer Assistant.
 
 You can start vibe-coding with SuiteCloud Developer Assistant.
 
 Want more information? See <a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/subsect_1121114206.html" rel="noopener noreferrer" target=blank>Setting up SuiteCloud Developer Assistant using Cline in SuiteCloud Extension for Visual Studio Code</a> and <a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_1171315103" rel="noopener noreferrer" target=blank>SuiteCloud Developer Assistant Guide</a>. 
 
-🎞 You can also watch the following video:
-
-<a href="https://videohub.oracle.com/media/Setting+Up+SuiteCloud+Developer+Assistant+in+Visual+Studio+Code/1_0wbrln2u"><img src="resources/video_setting_up_suitecloud_developer_assistant.png" alt="Setting up SuiteCloud Developer Assistant in Visual Studio Code" width="400"></a>
+>**Note:** You can now use SuiteCloud Developer Assistant with other tools (IDEs and CLIs) and AI Coding Assistants. For more information, see [Setting Up SuiteCloud Developer Assistant with Other Third-Party Tools and AI Coding Assistants](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0430105109.html).
 
 ## Using SuiteCloud Extension for Visual Studio Code with SuiteCloud CLI for Node.js
 SuiteCloud CLI for Node.js is compatible with your Visual Studio Code integrated terminal, so you can run SuiteCloud CLI for Node.js commands directly there, independently from VS Code. To read more about it, visit <a href="https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/book_1558706016.html" rel="noopener noreferrer" target=blank>SuiteCloud CLI for Node.js</a>. 
 
 ## Release Notes & Documentation
-To read the 2025.2 NetSuite's release notes and documentation, check the following sections of NetSuite's Help Center:
-- Read the release notes for NetSuite 2025.2 in [SuiteCloud SDK Release Notes](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1558730192.html).
+To read NetSuite release notes and documentation, check the following sections of NetSuite's Help Center:
+- Read the latest release notes in [SuiteCloud SDK Release Notes](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1558730192.html).
 - Read the latest updates under SuiteCloud SDK in the [Help Center Weekly Updates](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_3798389663.html).
 - Read the SuiteCloud Extension for Visual Studio Code documentation in [NetSuite's Help Center](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/book_159223417590.html).
 
+
 ## Contributing
-SuiteCloud Extension for Visual Studio Code is an open source project. Pull Requests are currently not being accepted. See [Contributing](/CONTRIBUTING.md) for details.
+This project welcomes contributions from the community. Before submitting a pull request, review our [contribution guide](/CONTRIBUTING.md).
 
 ## License
-Copyright (c) 2021, 2023 Oracle and/or its affiliates The Universal Permissive License (UPL), version 1.0. See [License](./LICENSE) for details.
+Copyright (c) 2021, 2023 Oracle and/or its affiliates The Universal Permissive License (UPL), version 1.0. See [License](/LICENSE) for details.
 
 By installing SuiteCloud Extension for Visual Studio Code, you are accepting the installation of the SuiteCloud SDK dependency under the [Oracle Free Use Terms and Conditions](https://www.oracle.com/downloads/licenses/oracle-free-license.html) license.

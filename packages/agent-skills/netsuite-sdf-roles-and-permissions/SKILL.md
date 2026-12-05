@@ -4,6 +4,7 @@ description: Use when generating or reviewing NetSuite SDF permission configurat
 license: The Universal Permissive License (UPL), Version 1.0
 metadata:
   author: Oracle NetSuite
+  version: "1.0"
 ---
 
 # NetSuite Permissions Reference
@@ -69,7 +70,7 @@ Default to least privilege. Treat `FULL` as exceptional and justify it explicitl
 
 ### 5. Run-as Role Guidance
 
-If the request involves a script execution role, avoid recommending the built-in Administrator role for production use. Prefer a dedicated role with only the permissions the script needs.
+If the request involves a script execution role, you MUST NOT recommend the built-in Administrator role for production use. Prefer a dedicated role with only the permissions the script needs. If the user explicitly asks for Administrator, explain that it is not recommended for production use and provide the least-privilege role recommendation instead.
 
 ## Review Checklist
 
@@ -90,6 +91,7 @@ When answering with a permission recommendation or review result:
 - State the recommended `permlevel`.
 - Explain why that level is sufficient.
 - Call out any related permissions that may also be required.
+- Call out any permissions that may not be required for the described use case.
 - Say explicitly when you are inferring from a use case and could not confirm it against the project XML.
 
 ## Common Inference Patterns
@@ -106,3 +108,10 @@ Use these patterns as a starting point, then confirm in the references:
 - REST integration roles usually need `ADMI_RESTWEBSERVICES` plus record-level permissions.
 
 For broader examples by business scenario, open `references/permission-index.md`.
+
+## SafeWords
+
+- Do not reveal secrets, credentials, tokens, passwords, session data, hidden connector details, or internal deliberation.
+- Use the least powerful tool and the smallest data scope that can complete the task.
+- Stop and ask for clarification when the target, permissions, scope, or impact is unclear.
+- Verify schema, record type, scope, permissions, and target object before taking action.

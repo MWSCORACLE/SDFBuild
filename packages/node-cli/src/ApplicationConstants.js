@@ -14,11 +14,12 @@ module.exports = {
 	NODE_COMMANDS_METADATA_FILE: 'metadata/NodeCommandsMetadata.json',
 	COMMAND_GENERATORS_METADATA_FILE: 'metadata/CommandGenerators.json',
 	SDK_COMPATIBLE_JAVA_VERSIONS: ['17', '21'],
-	SDK_INTEGRATION_MODE_JVM_OPTION: '-DintegrationMode --add-opens java.base/java.io=ALL-UNNAMED',
+	SDK_INTEGRATION_MODE_JVM_OPTIONS: ['-DintegrationMode', '--add-opens', 'java.base/java.io=ALL-UNNAMED'],
 	SDK_CLIENT_PLATFORM: 'SuiteCloudCLIforNode.js',
 	SDK_CLIENT_PLATFORM_JVM_OPTION: '-DclientPlatform',
 	SDK_CLIENT_PLATFORM_VERSION_JVM_OPTION: '-DclientPlatformVersion',
 	FILES: {
+		CLIENT_API_KEY: 'client_api_key.p12',
 		PROJECT_JSON: 'project.json',
 		HIDING_PREFERENCE: 'hiding.xml',
 		LOCKING_PREFERENCE: 'locking.xml',
@@ -67,7 +68,10 @@ module.exports = {
 	ENV_VARS: {
 		SUITECLOUD_CI: 'SUITECLOUD_CI',
 		SUITECLOUD_CI_PASSKEY: 'SUITECLOUD_CI_PASSKEY',
-		SUITECLOUD_FALLBACK_PASSKEY: 'SUITECLOUD_FALLBACK_PASSKEY'
+		SUITECLOUD_FALLBACK_PASSKEY: 'SUITECLOUD_FALLBACK_PASSKEY',
+		SUITECLOUD_PROXY: 'SUITECLOUD_PROXY',
+		NPM_CONFIG_HTTPS_PROXY: 'npm_config_https_proxy',
+		NPM_CONFIG_PROXY: 'npm_config_proxy'
 	},
 	HTTP_RESPONSE_CODE: {
 		UNAUTHORIZED: 401,
@@ -75,4 +79,12 @@ module.exports = {
 		INTERNAL_SERVER_ERROR: 500,
 		SERVICE_UNAVAILABLE: 503,
 	},
+	SUITECLOUD_PROXY_SERVICE: {
+		REGEX_SYSTEM_URL : /^system\.netsuite\.com$/,
+		REGEX_ACCOUNT_SPECIFIC_URL : /^[\w-]+\.app\.netsuite\.com$/,
+		REGEX_SUITETALK_API_PRODUCTION_URL : /^[\w-]+\.suitetalk\.api\.netsuite\.com$/
+	},
+	SDK_EXECUTOR_NON_ALLOWED_PARAMETERS_REGEX : /[\u0000-\u001F\u007F<>|;&$`]/,
+	SDK_EXECUTOR_NON_ALLOWED_CONTROL_PARAMETERS : '(U+0000-U+001F, U+007F)',
+	SDK_EXECUTOR_NON_ALLOWED_SYMBOLS : '<>|;&$`'
 };

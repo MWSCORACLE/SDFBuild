@@ -16,13 +16,14 @@ The NetSuite UI Framework and its TypeScript type declarations follow a versioni
 |     6.0.X      |      2024.2      |
 |     7.0.X      |      2025.1      |
 |     8.0.X      |      2025.2      |
+|     9.0.X      |      2026.1      |
 
 ## Installation
 To use the NetSuite UI Framework TypeScript type declarations, follow these steps:
 1. Add the `@oracle/netsuite-uif-types` dependency to `devDependencies` in your `package.json` and specify an appropriate version based on the NetSuite version you will be developing against. Make sure that a `typescript` dependency is included as well.
 ```json
 "devDependencies": {
-    "@oracle/netsuite-uif-types": "^8.0.0",
+    "@oracle/netsuite-uif-types": "^9.0.0",
     "typescript": "^5.2.0"
 }
 ```
@@ -41,7 +42,7 @@ npm i
 ```
 
 ## Contributing
-This project is not currently accepting external contributions. For bugs or enhancement requests, please file a GitHub issue. If you think you’ve found a security vulnerability, do not raise a GitHub issue and follow the instructions in our [security policy](https://github.com/oracle/netsuite-suitecloud-sdk/blob/master/SECURITY.md).
+This project welcomes contributions from the community. Before submitting a pull request, review our [contribution guide](/CONTRIBUTING.md).
 
 ## License
 Copyright (c) 2024 Oracle and/or its affiliates The Universal Permissive License (UPL), Version 1.0.

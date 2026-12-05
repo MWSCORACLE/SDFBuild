@@ -15,6 +15,11 @@
 		"generator": "./commands/account/setupci/AccountSetupCiCommand"
 	},
 	{
+		"commandName": "config:import",
+		"supportsInteractiveMode": false,
+		"generator": "commands/config/import/ImportConfigurationCommand"
+	},
+	{
 		"commandName": "file:create",
 		"supportsInteractiveMode": true,
 		"generator": "commands/file/create/CreateFileCommand"
@@ -73,6 +78,16 @@
 		"commandName": "project:validate",
 		"supportsInteractiveMode": true,
 		"generator": "commands/project/validate/ValidateCommand"
+	},
+	{
+		"commandName": "proxy:generatekey",
+		"supportsInteractiveMode": false,
+		"generator": "commands/proxy/generatekey/ProxyGenerateKeyCommand"
+	},
+	{
+		"commandName": "proxy:start",
+		"supportsInteractiveMode": true,
+		"generator": "commands/proxy/start/ProxyStartCommand"
 	},
 	{
 		"commandName": "object:create",

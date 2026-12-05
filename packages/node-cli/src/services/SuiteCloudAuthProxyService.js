@@ -23,11 +23,17 @@ const EVENTS = {
 		DEFAULT: 'serverError',
 		ON_AUTH_REFRESH: 'serverErrorOnRefresh',
 	},
+	SERVER_INFO: {
+		LISTENING: 'serverListening',
+		STOPPED: 'serverStopped',
+		STOP_SKIPPED: 'serverStopSkipped',
+		ACCESS_TOKEN_RELOADED: 'accessTokenReloaded',
+	},
 }
 
 /** Authentication methods */
 const {
-	getAuthIds,
+	getAuthCredentialsById,
 	checkIfReauthorizationIsNeeded,
 	forceRefreshAuthorization,
 } = require('../utils/AuthenticationUtils');
@@ -35,6 +41,8 @@ const {
 	AUTHORIZATION_PROPERTIES_KEYS,
 	HTTP_RESPONSE_CODE,
 } = require('../ApplicationConstants');
+const { isProductionDomain } = require('../utils/UriUtils');
+const { http: suiteCloudHttp } = require('@oracle/suitecloud-sdk-core');
 
 /** Message literal service method */
 const NodeTranslationService = require('./NodeTranslationService');
@@ -45,6 +53,7 @@ const {
 const MAX_RETRY_ATTEMPTS = 1;
 const LOCAL_HOSTNAME = '127.0.0.1';
 const DEVASSIST_CHAT_COMPLETIONS_PATH = '/api/internal/devassist/chat/completions'
+const DEBUG_ENV_VAR = 'SC_DEBUG';
 
 /** Target server port */
 const TARGET_SERVER_PORT = 443;
@@ -83,6 +92,13 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 		this._targetHost = hostName;
 		this._accessToken = accessToken;
 
+		if (isProductionDomain(this._targetHost)) {
+			const resolvedProxy = suiteCloudHttp.resolveRuntimeProxyFromEnv();
+			if (resolvedProxy) {
+				suiteCloudHttp.validateProxyUri(resolvedProxy);
+			}
+		}
+
 		await this.stop();
 		this._localProxy = http.createServer();
 
@@ -90,7 +106,7 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 
 			// Validate incoming request (Api Key & Request Path)
 			if (!this._isValidAndFilterIncomingRequest(request, response)) {
-				return
+				return;
 			}
 
 			const requestOptions = this._buildRequestOptions(request);
@@ -111,7 +127,8 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 
 		this._localProxy.listen(proxyPort, LOCAL_HOSTNAME, () => {
 			const localURL = `http://${LOCAL_HOSTNAME}:${proxyPort}`;
-			console.log(`SuiteCloud Proxy server listening on ${localURL}`);
+			this._debug('Emitting SERVER_INFO.LISTENING', { localURL });
+			this.emit(EVENTS.SERVER_INFO.LISTENING, { localURL });
 		});
 
 		this._localProxy.on('error', (error) => {
@@ -134,11 +151,11 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 			const closePromise = new Promise((resolve, reject) => {
 				this._localProxy.close(error => {
 					if (error) {
-						console.error('Error occurred while stopping SuiteCloud Auth Proxy server.')
-						console.error(error)
+						this._debug('Error occurred while stopping SuiteCloud Auth Proxy server.', error);
 						reject(error);
 					} else {
-						console.log('SuiteCloud Auth Proxy server stopped.');
+						this._debug('Emitting SERVER_INFO.STOPPED');
+						this.emit(EVENTS.SERVER_INFO.STOPPED);
 						resolve();
 					}
 				});
@@ -146,7 +163,8 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 
 			await closePromise;
 		} else {
-			console.log('No server instance to stop.');
+			this._debug('Emitting SERVER_INFO.STOP_SKIPPED');
+			this.emit(EVENTS.SERVER_INFO.STOP_SKIPPED);
 		}
 
 		this._localProxy = null;
@@ -172,7 +190,8 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 	async reloadAccessToken() {
 		const { accessToken } = await this._retrieveCredentials();
 		this._accessToken = accessToken;
-		console.log('access token refreshed');
+		this._debug('Emitting SERVER_INFO.ACCESS_TOKEN_RELOADED');
+		this.emit(EVENTS.SERVER_INFO.ACCESS_TOKEN_RELOADED);
 	}
 
 	/**
@@ -190,7 +209,7 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 			message: errorMessage,
 			...(requestUrl && { requestUrl })
 		}
-		console.error({ eventName, emitData });
+		this._debug('Emitting event:', { eventName, emitData });
 		this.emit(eventName, emitData);
 	}
 
@@ -220,19 +239,7 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 	 * @private
 	 */
 	async _retrieveCredentials() {
-		const authIDActionResult = await getAuthIds(this._sdkPath);
-
-		if (!authIDActionResult.isSuccess()) {
-			throw authIDActionResult.errorMessages;
-		}
-
-		if (!authIDActionResult.data.hasOwnProperty(this._authId)) {
-			throw NodeTranslationService.getMessage(SUITECLOUD_AUTH_PROXY_SERVICE.NOT_EXISTING_AUTH_ID, this._authId);
-		}
-		return {
-			accessToken: authIDActionResult.data[this._authId].token.accessToken,
-			hostName: authIDActionResult.data[this._authId].hostInfo.hostName,
-		};
+		return getAuthCredentialsById(this._authId, this._sdkPath, this._executionEnvironmentContext);
 	}
 
 	/**
@@ -302,7 +309,7 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 			port: TARGET_SERVER_PORT,
 			path: request.url,
 			method: request.method,
-			headers: { ...request.headers, host, authorization },
+			headers: { ...request.headers, host, authorization }
 		};
 
 		// added to get "stream responses" from netsuite devassist backend
@@ -311,10 +318,13 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 				...requestOptions.headers,
 				Accept: 'text/event-stream'
 			};
-		}		
+		}
 
-		// Add agent for insecure connections when connecting to runboxes
-		if (this._targetHost && this._targetHost.includes('vm.eng')) {
+		if (isProductionDomain(this._targetHost)) {
+			//Add proxy agent for production in order to work properly with vpn
+			requestOptions.agent = suiteCloudHttp.getProxyAgent(suiteCloudHttp.resolveRuntimeProxyFromEnv());
+		} else {
+			//Add agent for insecure connections when connecting to runboxes
 			requestOptions.agent = new https.Agent({
 				rejectUnauthorized: false,
 			});
@@ -348,7 +358,7 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 		});
 
 		proxyRequest.on('error', (error) => {
-			console.error('Proxy request error:', error);
+			this._debug('Proxy request error:', error);
 			this._emitEventWithData(EVENTS.SERVER_ERROR.DEFAULT, error.message)
 			response.writeHead(HTTP_RESPONSE_CODE.INTERNAL_SERVER_ERROR);
 			//TODO Review this message and see confluence error pages and review with the tech writers
@@ -462,6 +472,17 @@ class SuiteCloudAuthProxyService extends EventEmitter {
 		response.writeHead(responseCode, { 'Content-Type': 'application/json' });
 		const message = { error: responseMessage };
 		response.end(JSON.stringify(message));
+	}
+
+	_isDebugEnabled() {
+		return process.env[DEBUG_ENV_VAR] === 'true';
+	}
+
+	_debug(...args) {
+		if (this._isDebugEnabled()) {
+			console.debug('[SuiteCloudAuthProxyService]');
+			args.forEach((arg) => console.debug(arg));
+		}
 	}
 
 }
